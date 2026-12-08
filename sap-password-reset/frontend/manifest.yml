@@ -1,0 +1,16 @@
+---
+# SAP BTP Cloud Foundry manifest (frontend).
+#
+# Build first, then push the static output:
+#   $env:VITE_API_BASE_URL = "https://sap-pwdreset-api.<region>.cfapps.<domain>"
+#   npm run build
+#   cf push
+applications:
+  - name: sap-pwdreset-ui
+    path: dist
+    buildpacks:
+      - staticfile_buildpack
+    memory: 128M
+    instances: 1
+    env:
+      FORCE_HTTPS: "true"

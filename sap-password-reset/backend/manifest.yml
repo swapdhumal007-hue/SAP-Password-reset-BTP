@@ -1,0 +1,29 @@
+---
+# SAP BTP Cloud Foundry manifest (backend).
+#
+# Keep instances at 1 until OTP challenges live in Redis: the starter stores
+# them in memory, so a second instance would not see them.
+applications:
+  - name: sap-pwdreset-api
+    path: .
+    buildpacks:
+      - python_buildpack
+    memory: 512M
+    disk_quota: 1024M
+    instances: 1
+    health-check-type: http
+    health-check-http-endpoint: /healthz
+    command: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    env:
+      ENVIRONMENT: production
+      SAP_MODE: mock
+      # WARNING: "disabled" means no OTP or initial-password email is sent, so
+      # the flow cannot complete. Switch to smtp and configure the SMTP_* vars
+      # below before go-live.
+      NOTIFICATION_MODE: disabled
+      TRUST_PROXY_HEADERS: "true"
+      # Do NOT put secrets (OTP_HMAC_SECRET, SMTP_PASSWORD) or
+      # INITIAL_PASSWORD here. Inject them instead:
+      #   cf set-env sap-pwdreset-api OTP_HMAC_SECRET "..."
+      #   cf set-env sap-pwdreset-api INITIAL_PASSWORD "..."
+      # or bind a user-provided service from the BTP Credential Store.
