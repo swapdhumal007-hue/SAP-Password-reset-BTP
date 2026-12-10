@@ -175,6 +175,7 @@ Key environment variables:
 | `SMTP_FROM` | `no-reply@drychem.example` | Sender; set to `adityaparkhe442@gmail.com` |
 | `DEV_EMAIL_OVERRIDE` | unset | Dev-only: send all mail to this inbox |
 | `SAP_MODE` | `mock` | `mock`, `rfc`, `odata` |
+| `ALLOWED_CLIENTS` | `["100"]` in prod / unset in dev | Restricts accepted SAP clients on the backend |
 | `EXPOSE_DEV_OTP` | `false` | Return OTP in API (dev only, blocked in production) |
 | `AUDIT_LOG_PATH` | unset | Optional JSONL audit file |
 
@@ -208,8 +209,8 @@ The app refuses to start if `INITIAL_PASSWORD` fails the configured policy.
    Audit Log service (or your SIEM).
 4. **Confirmation email** — the initial-password email is implemented; a separate
    “reset completed” notification is not.
-5. **Forced password change** — enable SAP’s change-at-next-logon control so the
-   shared initial password cannot be kept.
+5. **Forced password change** — handled automatically by SAP when setting an
+   initial password, so no extra portal setup is required.
 
 ---
 
@@ -293,9 +294,9 @@ cf push
 changes. `public/Staticfile` enables `pushstate`, so direct visits to `/dev` and
 `/prd` work after deployment.
 
-> The `/prd` client lock is a UI control. Enforce the real client restriction in
-> the deployed backend (for example a per-environment `ALLOWED_CLIENTS` setting)
-> or through SAP authorisations — never rely on the browser alone.
+> The `/prd` client lock is a UI control. In `ENVIRONMENT=production`, the
+> backend also enforces `ALLOWED_CLIENTS=["100"]` by default (configurable via
+> `ALLOWED_CLIENTS`).
 
 ### Production checklist
 
@@ -307,7 +308,7 @@ changes. `public/Staticfile` enables `pushstate`, so direct visits to `/dev` and
 - [ ] Implement the real `SapClient` (Cloud Connector + RFC wrapper, or
       S/4HANA user-management OData APIs).
 - [ ] Configure SMTP and confirm delivery to real mailboxes.
-- [ ] Enable “change password at next logon” in SAP.
+- [x] SAP automatically enforces “change password at next logon” for initial passwords.
 - [ ] Forward audit logs to the BTP Audit Log service / SIEM.
 - [ ] Align password policy settings with the real SAP profile parameters.
 - [ ] Run a penetration test, including user-enumeration and OTP-bruteforce

@@ -238,3 +238,45 @@ def test_policy_endpoint(ctx):
     response = ctx.client.get("/api/v1/policy")
     assert response.status_code == 200
     assert response.json()["min_length"] == 12
+
+
+def test_production_defaults_allowed_clients_to_100():
+    settings = Settings(
+        environment="production",
+        otp_hmac_secret="prod-test-secret-0123456789-abcdef-0123456789",
+        notification_mode="disabled",
+    )
+    assert settings.allowed_clients == ["100"]
+
+
+def test_disallowed_client_does_not_call_sap_or_send_otp(ctx, monkeypatch):
+    ctx.settings.allowed_clients = ["100"]
+    lookup_calls: list[tuple[str, str]] = []
+    original_lookup = ctx.client.app.state.sap.lookup
+
+    def spy_lookup(client: str, user_id: str):
+        lookup_calls.append((client, user_id))
+        return original_lookup(client, user_id)
+
+    monkeypatch.setattr(ctx.client.app.state.sap, "lookup", spy_lookup)
+
+    blocked = start_challenge(ctx, "10001", client="200")
+    assert blocked["dev_otp"] is None
+    assert lookup_calls == []
+    assert ctx.notifier.otp_calls == []
+
+    verify_blocked = verify(ctx, blocked["challenge_id"], "123456")
+    assert verify_blocked.status_code == 400
+    assert verify_blocked.json()["detail"]["code"] == "invalid_code"
+
+    allowed = start_challenge(ctx, "10001", client="100")
+    assert allowed["dev_otp"] is not None
+    assert lookup_calls == [("100", "10001")]
+
+
+def test_invalid_allowed_clients_rejected():
+    with pytest.raises(ValueError, match="ALLOWED_CLIENTS"):
+        Settings(environment="test", allowed_clients=[])
+
+    with pytest.raises(ValueError, match="Invalid SAP client"):
+        Settings(environment="test", allowed_clients=["10"])

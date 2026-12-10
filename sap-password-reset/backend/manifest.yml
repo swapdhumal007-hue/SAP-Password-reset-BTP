@@ -17,6 +17,7 @@ applications:
     env:
       ENVIRONMENT: production
       SAP_MODE: mock
+      ALLOWED_CLIENTS: '["100"]'
       # WARNING: "disabled" means no OTP or initial-password email is sent, so
       # the flow cannot complete. Switch to smtp and configure the SMTP_* vars
       # below before go-live.

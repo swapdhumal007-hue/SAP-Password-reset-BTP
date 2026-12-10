@@ -52,6 +52,9 @@ class Settings(BaseSettings):
 
     # --- Integrations ----------------------------------------------------
     sap_mode: str = "mock"  # mock | rfc | odata
+    # Comma-free JSON list, e.g. ALLOWED_CLIENTS='["100"]'.
+    # Defaults to ["100"] when environment == "production".
+    allowed_clients: list[str] | None = None
     notification_mode: str = "console"  # console | smtp | disabled
     audit_log_path: str | None = None
 
@@ -84,7 +87,20 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _enforce_production_safety(self) -> "Settings":
+        if self.allowed_clients is not None:
+            cleaned = [c.strip() for c in self.allowed_clients]
+            if not cleaned:
+                raise ValueError("ALLOWED_CLIENTS must not be empty.")
+            for c in cleaned:
+                if len(c) != 3 or not c.isdigit():
+                    raise ValueError(
+                        f"Invalid SAP client in ALLOWED_CLIENTS: {c!r}. Expected 3 digits."
+                    )
+            self.allowed_clients = cleaned
+
         if self.environment == "production":
+            if self.allowed_clients is None:
+                self.allowed_clients = ["100"]
             if self.otp_hmac_secret == DEV_SECRET:
                 raise ValueError("OTP_HMAC_SECRET must be set in production.")
             if self.expose_dev_otp:

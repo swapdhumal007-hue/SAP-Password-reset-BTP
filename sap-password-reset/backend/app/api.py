@@ -160,12 +160,14 @@ def create_challenge(payload: IdentifyRequest, request: Request) -> IdentifyResp
         window_seconds=cfg.identify_user_window_seconds,
     )
 
+    client_allowed = cfg.allowed_clients is None or client in cfg.allowed_clients
     sap_user = None
-    try:
-        sap_user = _sap(request).lookup(client, user_id)
-    except SapError:
-        # Treat SAP-side lookup failures exactly like "not found" to the user.
-        sap_user = None
+    if client_allowed:
+        try:
+            sap_user = _sap(request).lookup(client, user_id)
+        except SapError:
+            # Treat SAP-side lookup failures exactly like "not found" to the user.
+            sap_user = None
 
     if sap_user is not None and payload.employee_id:
         if (sap_user.employee_id or "").upper() != payload.employee_id.upper():
@@ -207,12 +209,14 @@ def create_challenge(payload: IdentifyRequest, request: Request) -> IdentifyResp
     _audit(request).record(
         "challenge_created",
         client=client,
+        client_allowed=client_allowed,
         user_id=user_id,
         employee_id=payload.employee_id,
         user_found=sap_user is not None,
         account_status=sap_user.status.value if sap_user else None,
         source_ip=ip,
         notification_status="sent" if challenge.notification_sent else "not_sent",
+        failure_category=None if client_allowed else "client_not_allowed",
         request_reference=challenge.id[:12].upper(),
     )
 
@@ -370,6 +374,12 @@ def verify_challenge(
             failure_category="invalid_otp",
             request_reference=challenge.id[:12].upper(),
         )
+        raise _api_error(
+            status.HTTP_400_BAD_REQUEST, "invalid_code", INVALID_CODE_MESSAGE
+        )
+
+    if cfg.allowed_clients is not None and challenge.client not in cfg.allowed_clients:
+        _store(request).delete(challenge_id)
         raise _api_error(
             status.HTTP_400_BAD_REQUEST, "invalid_code", INVALID_CODE_MESSAGE
         )

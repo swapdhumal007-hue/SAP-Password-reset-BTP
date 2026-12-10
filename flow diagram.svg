@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1227.124 1324.45" width="1227.124" height="1324.45" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="U" x1="80" y1="92.45" x2="80" y2="1294.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="FE" x1="326.422" y1="70" x2="326.422" y2="1294.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="BE" x1="618.582" y1="70" x2="618.582" y2="1294.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="SAP" x1="938.3660000000001" y1="70" x2="938.3660000000001" y2="1294.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Mail" x1="1129.394" y1="70" x2="1129.394" y2="1294.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="block" data-type="alt" data-label="Client allowed">
+  <rect x="540.1075" y="278.45" width="501.55650000000026" height="100" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="540.1075" y="278.45" width="126" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="548.1075" y="288.45" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">alt [Client allowed]</text>
+</g>
+<g class="block" data-type="opt" data-label="Valid user with email">
+  <rect x="540.1075" y="386.45" width="657.0165000000001" height="130.00000000000006" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="540.1075" y="386.45" width="168" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="548.1075" y="396.45" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">opt [Valid user with email]</text>
+</g>
+<g class="block" data-type="rect" data-label="rgb(239, 246, 255)">
+  <rect x="30" y="100.44999999999999" width="1167.124" height="456.00000000000006" rx="0" ry="0" fill="rgb(239, 246, 255)" stroke="none" stroke-width="1" opacity="0.3" />
+</g>
+<g class="block" data-type="alt" data-label="Admin-locked or excluded">
+  <rect x="210.89750000000004" y="837.45" width="986.2265" height="314" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="210.89750000000004" y="837.45" width="199" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="218.89750000000004" y="847.45" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">alt [Admin-locked or excluded]</text>
+  <line x1="210.89750000000004" y1="953.45" x2="1197.124" y2="953.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+  <rect x="215.89750000000004" y="959.3000000000001" width="106" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="218.89750000000004" y="967.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">[Reset succeeded]</text>
+</g>
+<g class="block" data-type="rect" data-label="rgb(254, 249, 195)">
+  <rect x="30" y="579.45" width="1167.124" height="572" rx="0" ry="0" fill="rgb(254, 249, 195)" stroke="none" stroke-width="1" opacity="0.3" />
+</g>
+<g class="block" data-type="rect" data-label="rgb(220, 252, 231)">
+  <rect x="30" y="1174.45" width="1011.6640000000002" height="100" rx="0" ry="0" fill="rgb(220, 252, 231)" stroke="none" stroke-width="1" opacity="0.3" />
+</g>
+<g class="message" data-from="U" data-to="FE" data-label="Enter SAP User ID (client fixed to 100 in /prd)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="1">
+  <line x1="80" y1="140.45" x2="326.422" y2="140.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="88.71100000000001" y="122.29999999999998" width="229" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="203.211" y="130.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Enter SAP User ID (client fixed to 100 in /prd)</text>
+  <circle class="sequence-number" cx="80" cy="140.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="80" y="140.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">1</text>
+</g>
+<g class="message" data-from="FE" data-to="BE" data-label="POST /api/v1/challenges" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="2">
+  <line x1="326.422" y1="180.45" x2="618.582" y2="180.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="405.502" y="162.29999999999998" width="134" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="472.502" y="170.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/v1/challenges</text>
+  <circle class="sequence-number" cx="326.422" cy="180.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="326.422" y="180.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">2</text>
+</g>
+<g class="message" data-from="BE" data-to="BE" data-label="Enforce rate limits &amp; ALLOWED_CLIENTS" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="3">
+  <polyline points="618.582,220.45 648.582,220.45 648.582,240.45 618.582,240.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="653.582" y="222.29999999999998" width="223" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="656.582" y="230.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Enforce rate limits &amp; ALLOWED_CLIENTS</text>
+  <circle class="sequence-number" cx="618.582" cy="220.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="220.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">3</text>
+</g>
+<g class="message" data-from="BE" data-to="SAP" data-label="lookup(client, user_id)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="4">
+  <line x1="618.582" y1="318.45" x2="938.3660000000001" y2="318.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="716.974" y="300.3" width="123" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="778.474" y="308.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">lookup(client, user_id)</text>
+  <circle class="sequence-number" cx="618.582" cy="318.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="318.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">4</text>
+</g>
+<g class="message" data-from="SAP" data-to="BE" data-label="SapUser (status, email) or None" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="5">
+  <line x1="938.3660000000001" y1="358.45" x2="618.582" y2="358.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="693.974" y="340.3" width="169" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="778.474" y="348.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SapUser (status, email) or None</text>
+  <circle class="sequence-number" cx="938.3660000000001" cy="358.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="938.3660000000001" y="358.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">5</text>
+</g>
+<g class="message" data-from="BE" data-to="BE" data-label="Generate 6-digit OTP &amp; store PBKDF2 hash (5m TTL)" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="6">
+  <polyline points="618.582,426.45 648.582,426.45 648.582,446.45 618.582,446.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="653.582" y="428.3" width="277" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="656.582" y="436.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Generate 6-digit OTP &amp; store PBKDF2 hash (5m TTL)</text>
+  <circle class="sequence-number" cx="618.582" cy="426.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="426.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">6</text>
+</g>
+<g class="message" data-from="BE" data-to="Mail" data-label="Email 6-digit OTP" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="7">
+  <line x1="618.582" y1="496.45" x2="1129.394" y2="496.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="826.988" y="478.3" width="94" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="873.988" y="486.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Email 6-digit OTP</text>
+  <circle class="sequence-number" cx="618.582" cy="496.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="496.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">7</text>
+</g>
+<g class="message" data-from="BE" data-to="FE" data-label="202 Accepted (generic message, no enumeration)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="8">
+  <line x1="618.582" y1="536.45" x2="326.422" y2="536.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="342.002" y="518.3000000000001" width="261" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="472.502" y="526.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">202 Accepted (generic message, no enumeration)</text>
+  <circle class="sequence-number" cx="618.582" cy="536.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="536.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">8</text>
+</g>
+<g class="message" data-from="U" data-to="Mail" data-label="Copy 6-digit OTP" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="9">
+  <line x1="80" y1="619.45" x2="1129.394" y2="619.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="557.697" y="601.3000000000001" width="94" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="604.697" y="609.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Copy 6-digit OTP</text>
+  <circle class="sequence-number" cx="80" cy="619.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="80" y="619.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">9</text>
+</g>
+<g class="message" data-from="U" data-to="FE" data-label="Submit OTP" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="10">
+  <line x1="80" y1="659.45" x2="326.422" y2="659.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="169.211" y="641.3000000000001" width="68" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="203.211" y="649.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Submit OTP</text>
+  <circle class="sequence-number" cx="80" cy="659.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="80" y="659.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">10</text>
+</g>
+<g class="message" data-from="FE" data-to="BE" data-label="POST /api/v1/challenges/{id}/verify" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="11">
+  <line x1="326.422" y1="699.45" x2="618.582" y2="699.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="379.502" y="681.3000000000001" width="186" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="472.502" y="689.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/v1/challenges/{id}/verify</text>
+  <circle class="sequence-number" cx="326.422" cy="699.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="326.422" y="699.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">11</text>
+</g>
+<g class="message" data-from="BE" data-to="BE" data-label="Check OTP (max 5 tries) &amp; consume challenge" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="12">
+  <polyline points="618.582,739.45 648.582,739.45 648.582,759.45 618.582,759.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="653.582" y="741.3000000000001" width="242" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="656.582" y="749.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Check OTP (max 5 tries) &amp; consume challenge</text>
+  <circle class="sequence-number" cx="618.582" cy="739.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="739.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">12</text>
+</g>
+<g class="message" data-from="BE" data-to="SAP" data-label="unlock_and_reset(sap_user, INITIAL_PASSWORD)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="13">
+  <line x1="618.582" y1="809.45" x2="938.3660000000001" y2="809.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="640.474" y="791.3000000000001" width="276" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="778.474" y="799.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">unlock_and_reset(sap_user, INITIAL_PASSWORD)</text>
+  <circle class="sequence-number" cx="618.582" cy="809.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="809.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">13</text>
+</g>
+<g class="message" data-from="SAP" data-to="BE" data-label="SapRejected" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="14">
+  <line x1="938.3660000000001" y1="877.45" x2="618.582" y2="877.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="740.974" y="859.3000000000001" width="75" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="778.474" y="867.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SapRejected</text>
+  <circle class="sequence-number" cx="938.3660000000001" cy="877.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="938.3660000000001" y="877.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">14</text>
+</g>
+<g class="message" data-from="BE" data-to="FE" data-label="409 Conflict (contact IT Helpdesk)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="15">
+  <line x1="618.582" y1="917.45" x2="326.422" y2="917.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="383.502" y="899.3000000000001" width="178" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="472.502" y="907.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">409 Conflict (contact IT Helpdesk)</text>
+  <circle class="sequence-number" cx="618.582" cy="917.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="917.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">15</text>
+</g>
+<g class="message" data-from="SAP" data-to="BE" data-label="OK" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="16">
+  <line x1="938.3660000000001" y1="981.45" x2="618.582" y2="981.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="766.474" y="963.3000000000001" width="24" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="778.474" y="971.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">OK</text>
+  <circle class="sequence-number" cx="938.3660000000001" cy="981.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="938.3660000000001" y="981.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">16</text>
+</g>
+<g class="message" data-from="BE" data-to="Mail" data-label="Email INITIAL_PASSWORD to SU01 address" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="17">
+  <line x1="618.582" y1="1021.45" x2="1129.394" y2="1021.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="757.988" y="1003.3000000000001" width="232" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="873.988" y="1011.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Email INITIAL_PASSWORD to SU01 address</text>
+  <circle class="sequence-number" cx="618.582" cy="1021.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="1021.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">17</text>
+</g>
+<g class="message" data-from="BE" data-to="BE" data-label="Write JSON audit log (no password or OTP)" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="18">
+  <polyline points="618.582,1061.45 648.582,1061.45 648.582,1081.45 618.582,1081.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="653.582" y="1063.3" width="228" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="656.582" y="1071.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Write JSON audit log (no password or OTP)</text>
+  <circle class="sequence-number" cx="618.582" cy="1061.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="1061.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">18</text>
+</g>
+<g class="message" data-from="BE" data-to="FE" data-label="200 OK (masked email + reference, password hidden)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="19">
+  <line x1="618.582" y1="1131.45" x2="326.422" y2="1131.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="333.002" y="1113.3" width="279" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="472.502" y="1121.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">200 OK (masked email + reference, password hidden)</text>
+  <circle class="sequence-number" cx="618.582" cy="1131.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="618.582" y="1131.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">19</text>
+</g>
+<g class="message" data-from="U" data-to="SAP" data-label="Log in to SAP with INITIAL_PASSWORD" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="20">
+  <line x1="80" y1="1214.45" x2="938.3660000000001" y2="1214.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="403.68300000000005" y="1196.3" width="211" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="509.18300000000005" y="1204.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Log in to SAP with INITIAL_PASSWORD</text>
+  <circle class="sequence-number" cx="80" cy="1214.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="80" y="1214.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">20</text>
+</g>
+<g class="message" data-from="SAP" data-to="U" data-label="SAP prompts password change automatically" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="21">
+  <line x1="938.3660000000001" y1="1254.45" x2="80" y2="1254.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="389.18300000000005" y="1236.3" width="240" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="509.18300000000005" y="1244.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">SAP prompts password change automatically</text>
+  <circle class="sequence-number" cx="938.3660000000001" cy="1254.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="938.3660000000001" y="1254.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">21</text>
+</g>
+<g class="note" data-position="over" data-actors="U,Mail">
+  <polygon points="513.167,544.45 690.227,544.45 696.227,550.45 696.227,567.45 513.167,567.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="690.227,544.45 696.227,550.45 690.227,550.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="604.697" y="555.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Step 2 - Verify OTP &amp; Reset in SAP</text>
+</g>
+<g class="note" data-position="over" data-actors="U,SAP">
+  <polygon points="452.69900000000007,1139.45 559.6670000000001,1139.45 565.6670000000001,1145.45 565.6670000000001,1162.45 452.69900000000007,1162.45" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <polygon points="559.6670000000001,1139.45 565.6670000000001,1145.45 559.6670000000001,1145.45" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="509.1830000000001" y="1150.95" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Step 3 - First Login</text>
+</g>
+<g class="actor" data-id="U" data-label="User" data-type="actor">
+  <g transform="translate(62,32) scale(1.5)">
+    <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M15 10C15 11.6569 13.6569 13 12 13C10.3431 13 9 11.6569 9 10C9 8.34315 10.3431 7 12 7C13.6569 7 15 8.34315 15 10Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M5.62842 18.3563C7.08963 17.0398 9.39997 16 12 16C14.6 16 16.9104 17.0398 18.3716 18.3563" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+  </g>
+  <text x="80" y="84" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">User</text>
+</g>
+<g class="actor" data-id="FE" data-label="Frontend (/prd locks client 100)" data-type="participant">
+  <rect x="220.89750000000004" y="30" width="211.04899999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="326.422" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Frontend (/prd locks client 100)</text>
+</g>
+<g class="actor" data-id="BE" data-label="FastAPI Backend" data-type="participant">
+  <rect x="550.1075" y="30" width="136.949" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="618.582" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">FastAPI Backend</text>
+</g>
+<g class="actor" data-id="SAP" data-label="SapClient (Mock or OData)" data-type="participant">
+  <rect x="845.0680000000001" y="30" width="186.59599999999998" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="938.3660000000001" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">SapClient (Mock or OData)</text>
+</g>
+<g class="actor" data-id="Mail" data-label="SMTP Notifier" data-type="participant">
+  <rect x="1071.664" y="30" width="115.46000000000001" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1129.394" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">SMTP Notifier</text>
+</g>
+</svg>
